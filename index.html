@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Разговор о цели · FABERLIC</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--line:#F1D6DE;--line2:#F5E7EC;--berry:#E10054;--berry2:#C4004A;--bg:#FDF0F3;--lav:#EFEAFC;--navy:#222B45;--muted:#6B7288;--gold:#FFF4D6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#FBF8F9;color:var(--navy);font-size:16px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+header{background:#fff;border-bottom:1px solid var(--line2);position:sticky;top:0;z-index:5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.top b{font-size:18px}
+.top .who{color:var(--muted);font-size:14px}
+.top .sp{margin-left:auto}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px}
+nav button{border:1px solid var(--line);background:#fff;border-radius:22px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+nav button:hover{border-color:var(--berry);color:var(--berry)}
+nav button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+main{padding:24px 0 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:28px 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.q{font-weight:700;margin:0 0 8px;font-size:16.5px}
+.hint{color:var(--muted);font-size:14px;margin:-4px 0 8px}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--berry);outline-offset:1px;border-color:var(--berry)}
+button:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:22px;padding:9px 15px;cursor:pointer;font-size:15px}
+.chip:hover{border-color:var(--berry)}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--berry);border-color:var(--berry);color:#fff;font-weight:600}
+.btn{border:0;background:var(--berry);color:#fff;border-radius:14px;padding:11px 20px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--berry2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--berry);color:var(--berry)}
+.btn:active{transform:scale(.98)}
+.btn.small{padding:7px 13px;font-size:14px;border-radius:11px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.foot{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.person{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.person .sp{margin-left:auto}
+.wheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.wheel svg{width:100%;height:auto;display:block}
+@media (min-width:761px){#wheel{position:sticky;top:128px}}
+.comp{padding:9px 0;border-bottom:1px solid var(--line2)}
+.comp:last-child{border:0}
+.comp .row{justify-content:space-between}
+.comp b{font-size:15.5px}
+.comp .d{font-size:13px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--berry)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tr.hl td{background:var(--bg);font-weight:700}
+.scroll{overflow-x:auto}
+.note{background:var(--gold);border-radius:14px;padding:12px 16px;font-size:14.5px;margin:12px 0}
+.tag{display:inline-block;background:var(--lav);border-radius:14px;padding:3px 11px;font-size:13px;font-weight:700}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.kpi{font-size:26px;font-weight:800;display:block}
+.sheet h2{color:var(--berry);border-bottom:2px solid var(--line);padding-bottom:4px}
+@media (max-width:760px){.grid,.grid3,.wheel{grid-template-columns:minmax(0,1fr)}h1{font-size:23px}}
+@media print{
+  header,.noprint,.foot{display:none!important}
+  body{background:#fff;font-size:12.5pt}
+  main{padding:0}
+  .card{break-inside:avoid;border-color:#ddd}
+  .grid{grid-template-columns:1fr 1fr}
+  h2{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><b>Разговор о цели</b><span class="who" id="who"></span><span class="sp"></span><button class="btn ghost small" id="toList">Все люди</button></div>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+'use strict';
+/* ---------- справочники ---------- */
+// Лестница и средний доход в год — из «Мой план» платформы «Пространство роста» (ZV_LESTNICA)
+const ZV=[['Привилегированный покупатель','',0,0,''],['Консультант 3%','ОЛГ 100 Б',100,6000,'3'],['Старший консультант 6%','ОЛГ 200 Б',200,23000,'5'],['Лидер 9%','ОЛГ 600 Б',600,66000,'20'],
+ ['Старший лидер 12%','ОЛГ 1 000 Б',1000,128000,'35'],['Вице-директор 15%','ОЛГ 1 500 Б',1500,205000,'60'],['Старший вице-директор 19%','ОЛГ 2 000 Б',2000,300000,'80'],['Директор 23%','ОЛГ 3 000 Б',3000,720000,'100'],
+ ['Старший директор','ОЛГ 5 000 Б или 2 000 Б + 1 группа 23%',3000,1200000,''],['Серебряный директор','1 500 Б + 2 группы 23%',1500,1600000,''],['Золотой директор','1 000 Б + 3 группы 23%',1000,2200000,''],['Рубиновый директор','4 группы 23% в 1-й линии',1000,3300000,'']];
+const PERIODS=['28.12–17.01.2027','1-й период 2027','2-й период 2027','3-й период 2027','4-й период 2027','5-й период 2027','6-й период 2027','7-й период 2027','8-й период 2027','9-й период 2027','10-й период 2027','11-й период 2027','12-й период 2027','13-й период 2027','14-й период 2027','15-й период 2027','16-й период 2027','17-й период 2027'];
+const COMP=[
+ {k:'prod',n:'Знание продукта',s:'Продукт',d:'Подбирает средства под запрос, пользуется лично и рассказывает',a:['Личный заказ из продуктов, которыми пользуетесь сами','Один продукт в неделю: попробовать и рассказать о нём трём людям','Платформа: «Продуктовая академия», вопросы по продукту — Мире']},
+ {k:'sale',n:'Продажи и рекомендации',s:'Продажи',d:'Предлагает, оформляет и повторяет заказы',a:['Список покупателей и их заказов за три последних каталога','Личные предложения каждый день, напоминание о повторном заказе','Платформа: «Обучение», Школа консультанта']},
+ {k:'invite',n:'Приглашение в бизнес',s:'Приглашение',d:'Рассказывает о возможностях и зовёт в команду',a:['Посмотреть бизнес-презентацию и подготовить свою историю на 2–3 минуты','Три приглашения на бизнес-встречу в неделю','Первую встречу провести вместе с наставником']},
+ {k:'smm',n:'Соцсети и ИИ',s:'Соцсети',d:'Ведёт страницу, умеет писать посты и пользуется ИИ',a:['Оформить страницу: кто вы и чем можете помочь','Два-три поста в неделю: личный опыт и польза продукта','Платформа: «Работа с ИИ» и «ИИ-консультанты»']},
+ {k:'plan',n:'Маркетинг-план',s:'Маркетинг-план',d:'Понимает, откуда складывается доход',a:['Объяснить наставнику маркетинг-план своими словами за 10 минут','Смотреть свой ОЛГ и объёмы первой линии в отчётах','Платформа: раздел «Мой доход»']},
+ {k:'mentor',n:'Наставничество',s:'Наставничество',d:'Сопровождает новичков и растит партнёров',a:['План первых 30 дней для каждого нового партнёра','30 минут в неделю с каждым партнёром','Платформа: Школа лидера в разделе «Обучение»']},
+ {k:'time',n:'Планирование и дисциплина',s:'Дисциплина',d:'Держит ритм, доводит начатое',a:['В понедельник расписать неделю: когда и что делаете','Вечером отмечать сделанное','Платформа: «Мой план» и «Дневник решений»']},
+ {k:'mind',n:'Уверенность и устойчивость к отказам',s:'Устойчивость',d:'Спокойно принимает «нет» и продолжает',a:['Раз в неделю разобрать отказы с наставником','Записывать каждый вечер одно, что получилось','Платформа: раздел «Мышление»']}
+];
+const CH={ // каналы поиска людей
+ buyers:{n:'Мои покупатели',a:'Спросить у каждого покупателя, кому интересны скидка и дополнительный доход'},
+ talk:{n:'Личные разговоры со знакомыми',g:'offline',a:'Два-три личных разговора в день, каждому своими словами, без рассылок'},
+ meet:{n:'Встречи и мастер-классы',g:'offline',a:'Одна встреча или мастер-класс за период: уход, здоровье или дом'},
+ work:{n:'Работа, соседи, родители в школе',g:'offline',a:'Носить с собой продукт и пробники, предлагать попробовать тем, кто сам спрашивает'},
+ vk:{n:'ВКонтакте',g:'online',a:'ВКонтакте: два-три поста в неделю и ответы на все комментарии в тот же день'},
+ max:{n:'MAX',g:'online',a:'MAX: клиентский чат, одно полезное действие в день'},
+ tg:{n:'Telegram',g:'online',a:'Telegram: чат или канал для клиентов, два-три сообщения в неделю'},
+ stories:{n:'Сторис и короткие видео',g:'online',a:'Сторис три раза в неделю: как пользуетесь продуктом'}
+};
+
+/* ---------- хранение (только этот браузер) ---------- */
+const KEY='razgovor-o-tseli-v1';
+let DB={people:[]};
+try{DB=JSON.parse(localStorage.getItem(KEY))||DB}catch(e){}
+let cur=null,step=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){alert('Браузер не даёт сохранить ответы. Скачайте копию кнопкой «Скачать копию ответов».')}};
+const P=()=>DB.people.find(p=>p.id===cur);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,d=0)=>{const n=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return isFinite(n)&&n>=0?n:d};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const rub=n=>fmt(n)+' ₽';
+const newPerson=()=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:new Date().toLocaleDateString('sv'),a:{},w:{},c:{}});
+const DEF={ball:150,lo:100,pb:100,bb:20,act:30,start:0,term:3};
+const calcVal=(p,k)=>num(p.c[k]===undefined||p.c[k]===''?DEF[k]:p.c[k],DEF[k]);
+
+/* ---------- поля ---------- */
+const A=()=>P().a;
+const has=(k,v)=>(A()[k]||[]).includes(v);
+function text(k,q,hint,area){const v=esc(A()[k]);return `<p class="q"><label for="f_${k}">${q}</label></p>${hint?`<p class="hint">${hint}</p>`:''}${area?`<textarea id="f_${k}" data-k="${k}">${v}</textarea>`:`<input type="text" id="f_${k}" data-k="${k}" value="${v}">`}`}
+function number(k,q,hint){return `<p class="q"><label for="f_${k}">${q}</label></p>${hint?`<p class="hint">${hint}</p>`:''}<input type="number" min="0" inputmode="numeric" id="f_${k}" data-k="${k}" value="${esc(A()[k])}">`}
+function chips(k,q,opts,multi,hint){return `<p class="q">${q}</p>${hint?`<p class="hint">${hint}</p>`:''}<div class="chips">${opts.map(([v,t])=>{const on=multi?has(k,v):A()[k]===v;return `<button type="button" class="chip${on?' on':''}" aria-pressed="${on}" data-chip="${k}" data-v="${v}" data-multi="${multi?1:''}">${t}</button>`}).join('')}</div>`}
+const card=h=>`<div class="card">${h}</div>`;
+
+/* ---------- шаги ---------- */
+const STEPS=['Знакомство','Цель','Как искать людей','Колесо лидера','Расчёт','Дорожная карта'];
+
+function sZnakomstvo(){const a=A();return `<h1>Знакомство</h1><p class="lead">Первые 10 минут только слушаем.</p>
+<div class="grid">
+${card(text('name','Имя и фамилия'))}
+${card(text('mentor','Наставник'))}
+${card(chips('rank','Ваше звание сейчас',[['0','Новичок'],['1','3%'],['2','6%'],['3','9%'],['4','12%'],['5','15%'],['6','19%'],['7','Директор и выше']]))}
+${card(chips('exdir','Открывали ли вы 23% раньше?',[['no','Нет'],['old','Да, давно'],['recent','Да, за последние 18 периодов']],false,'От этого зависят условия New Level'))}
+${card(number('lo','Личный объём (ЛО) за последний период, Б'))}
+${card(number('olg','Объём личной группы (ОЛГ), Б'))}
+${card(number('nowBuyers','Сколько покупателей у вас уже заказывают?'))}
+${card(number('nowPartners','Сколько партнёров в группе делают заказы от 100 Б?'))}
+</div>
+${card(text('exp','Какой у вас опыт в FABERLIC?','',true))}
+${card(text('job','Чем вы занимаетесь сейчас?','Работа, своё дело, декрет, учёба',true))}
+<div class="grid">
+${card(chips('salesExp','Опыт продаж',[['no','Нет'],['some','Немного'],['yes','Уверенно продаю']]))}
+${card(chips('netExp','Опыт в сетевом бизнесе',[['no','Нет'],['buy','Только покупки'],['team','Есть опыт с командой']]))}
+</div>
+${card(chips('health','Что из продукции для здоровья вы пробовали сами?',[['bad','БАДы'],['denas','Аппараты ДЭНАС'],['pept','Пептиды'],['care','Уход'],['none','Пока ничего']],true))}`}
+
+function sCel(){return `<h1>Цель</h1><p class="lead">Зачем человеку FABERLIC. Записываем его словами.</p>
+${card(text('change','Что должно измениться в вашей жизни через год?','',true))}
+<div class="grid">
+${card(number('income','Какой доход в месяц вам нужен, ₽?'))}
+${card(text('when','К какому сроку?'))}
+</div>
+${card(text('forwhat','На что эти деньги?'))}
+${card(chips('hours','Сколько часов в неделю вы реально готовы уделять?',[['3','2–3 часа'],['7','5–7 часов'],['15','10–15 часов'],['25','20 часов и больше']]))}
+${card(chips('lo100','Готовы ли вы делать личный заказ 100 Б каждый период?',[['yes','Да'],['think','Нужно посчитать'],['no','Пока нет']]))}
+${card(text('fear','Что вас настораживает или может помешать?','',true))}`}
+
+function sKanaly(){return `<h1>Как искать людей</h1><p class="lead">Отмечаем только то, что человек действительно будет делать.</p>
+${card(chips('channels','Где вы готовы искать покупателей и партнёров?',Object.entries(CH).map(([k,v])=>[k,v.n]),true,'Можно несколько'))}
+${card(chips('smm','Соцсети',[['yes','Уже веду'],['start','Готовлюсь начать'],['no','Не планирую']]))}
+<div class="grid">
+${card(chips('camera','Говорить на камеру',[['yes','Легко'],['try','Попробую'],['no','Пока нет']]))}
+${card(chips('public','Проводить встречи для группы людей',[['yes','Легко'],['try','Попробую'],['no','Пока нет']]))}
+</div>
+${card(text('circle','С кем вы можете поговорить в ближайшие 2 недели?','Имена или группы: коллеги, подруги, родители из класса',true))}
+${card(chips('learn','Чему хочется научиться?',[['sell','Продавать без неловкости'],['invite','Приглашать в команду'],['posts','Писать посты'],['video','Снимать видео'],['ai','Работать с ИИ'],['lead','Вести команду'],['speak','Выступать'],['health','Разбираться в здоровье']],true))}
+${card(text('learnText','Что ещё?'))}`}
+
+function wheelSvg(){const p=P(),N=COMP.length,cx=250,cy=210,R=145;const pt=(i,v)=>{const an=-Math.PI/2+2*Math.PI*i/N;return [cx+Math.cos(an)*R*v/10,cy+Math.sin(an)*R*v/10]};
+ let s='';for(const l of [2,4,6,8,10])s+=`<polygon points="${COMP.map((c,i)=>pt(i,l).join(',')).join(' ')}" fill="none" stroke="#F1D6DE"/>`;
+ COMP.forEach((c,i)=>{const [x,y]=pt(i,10);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#F1D6DE"/>`;const [tx,ty]=pt(i,12);const an=Math.cos(-Math.PI/2+2*Math.PI*i/N);s+=`<text x="${tx}" y="${ty+4}" font-size="13" font-weight="600" fill="#222B45" text-anchor="${Math.abs(an)<.3?'middle':an>0?'start':'end'}">${c.s} ${p.w[c.k]||''}</text>`});
+ s+=`<polygon points="${COMP.map((c,i)=>pt(i,p.w[c.k]||0).join(',')).join(' ')}" fill="rgba(225,0,84,.22)" stroke="#E10054" stroke-width="2.5"/>`;
+ COMP.forEach((c,i)=>{if(p.w[c.k]){const [x,y]=pt(i,p.w[c.k]);s+=`<circle cx="${x}" cy="${y}" r="4" fill="#E10054"/>`}});
+ return `<svg viewBox="-60 0 620 420" role="img" aria-label="Колесо лидерских компетенций">${s}</svg>`}
+
+function sKoleso(){const p=P();return `<h1>Колесо лидера</h1><p class="lead">Оцените от 1 до 10, как это получается сейчас. 1 — пока никак, 10 — могу обучать других.</p>
+<div class="wheel">
+<div class="card">${COMP.map(c=>`<div class="comp"><div class="row"><b><label for="w_${c.k}">${c.n}</label></b><span class="tag" id="v_${c.k}">${p.w[c.k]||'—'}</span></div><div class="d">${c.d}</div><input type="range" min="1" max="10" id="w_${c.k}" data-w="${c.k}" value="${p.w[c.k]||1}"></div>`).join('')}</div>
+<div class="card" id="wheel">${wheelSvg()}</div>
+</div>
+${card(chips('grow','Что развиваем первым?',COMP.map(c=>[c.k,c.n]),true,'Выберите две зоны. Без выбора в карту попадут две самые низкие оценки.'))}`}
+
+/* ---------- расчёт ---------- */
+function calc(p){
+ const a=p.a,v=k=>calcVal(p,k);
+ const olg=num(a.olg),income=num(a.income);
+ let gi=income?ZV.findIndex(z=>z[3]/12>=income):-1;if(income&&gi<0)gi=ZV.length-1;
+ const rank=Math.max(num(a.rank),olg>=3000?7:olg>=2000?6:olg>=1500?5:olg>=1000?4:olg>=600?3:olg>=200?2:olg>=100?1:0);
+ // ближайшая цель по группе: сначала 600 Б, дальше следующая ступень
+ const next=rank<3?3:Math.min(rank+1,7);
+ const target=Math.max(ZV[next][2],olg);
+ const n=Math.max(1,v('term')),start=v('start'),lo=v('lo'),pb=Math.max(1,v('pb')),bb=Math.max(1,v('bb')),act=Math.min(100,Math.max(1,v('act')));
+ const from=Math.min(olg,target);
+ const rows=[];
+ for(let i=1;i<=n;i++){
+  const t=Math.round((from+(target-from)*i/n)/10)*10;
+  const partners=Math.min(Math.max(0,Math.floor(t/200)-1),Math.floor(Math.max(0,t-lo)/pb));
+  const buyers=Math.max(0,Math.ceil((t-lo-partners*pb)/bb));
+  const needP=Math.max(0,partners-num(a.nowPartners)),needB=Math.max(0,buyers-num(a.nowBuyers));
+  rows.push({per:PERIODS[start+i-1]||'далее',olg:t,partners,buyers,people:1+partners+buyers,reg:Math.ceil((needP+needB)*100/act)});
+ }
+ const reach=start+n-1; // номер периода 2027, когда достигнута цель (0 — период с 28.12)
+ return {olg,rank,next,target,rows,reach,gi,income,done:rank>=7};
+}
+function nlText(p,c){
+ const a=p.a;
+ if(a.exdir==='recent'&&c.rank>=3)return ['23% открывали за последние 18 периодов: по обычной категории «лидеры 9–19%» участие не проходит. Проверить по условиям на сайте FABERLIC, подходит ли другая категория.'];
+ if(c.rank>=7)return ['Сейчас уже директор или выше: проверить на сайте FABERLIC, возможна роль наставника или категория участника.'];
+ const L=[];
+ if(c.rank<3){
+  L.push('Войти в программу можно с 9% (ОЛГ 600 Б).');
+  L.push(c.reach+1>10?'⚠️ При таком сроке 9% наступает позже входа в программу: билет нужно успеть купить не позже 10-го периода 2027.':`Если 9% будет в срок «${PERIODS[c.reach]}», билет участника (99 ₽, раздел «Услуги») покупается в следующем периоде: ${PERIODS[Math.max(1,c.reach+1)]}.`);
+ } else L.push('Звание подходит для входа: билет участника 99 ₽ в разделе «Услуги», не позже 10-го периода 2027.');
+ if(a.exdir==='old')L.push('Если раньше было закреплённое звание Директор, условия другие: квалификационный бонус повторно не платится.');
+ L.push('Каждый период: ЛО от 50 Б (из них не меньше 25 Б здоровья) и не больше 500 Б. Наша планка — 100 Б.');
+ L.push('Объём любого партнёра первой линии — меньше 60% общего объёма группы.');
+ L.push('Двойной бонус директора 160 000 ₽: Директор два периода подряд до 14-го периода 2027 (80 000 ₽) и закрепление звания (ещё 80 000 ₽). Нужны ОЛГ 3 000 Б, из них 1 000 Б здоровья без личных.');
+ return L;
+}
+function calcBlock(p){
+ const c=calc(p);
+ const goal=c.gi>0?`<span class="kpi">${esc(ZV[c.gi][0])}</span>${esc(ZV[c.gi][1])} · средний доход на звании около ${rub(ZV[c.gi][3]/12)} в месяц`:'<span class="kpi">—</span>Впишите нужный доход на шаге «Цель»';
+ return `<div class="grid"><div class="card">Для дохода ${c.income?rub(c.income):'…'} в месяц${goal}</div>
+<div class="card">Ближайшая цель по группе<span class="kpi">${fmt(c.target)} Б · ${esc(ZV[c.next][0])}</span>около ${rub(c.target*calcVal(p,'ball'))} заказов группы за период</div></div>
+${c.done?'<div class="note">Звание Директор или выше: расчёт по ступеням здесь не нужен, разбирайте директорские группы отдельно с наставником.</div>':`
+<div class="card scroll"><table><tr><th>Период</th><th>ОЛГ</th><th>Вы + партнёры + покупатели</th><th>Всего заказывают</th><th>Нужно регистраций нарастающим итогом</th></tr>
+${c.rows.map(r=>`<tr><td>${r.per}</td><td>${fmt(r.olg)} Б</td><td>1 + ${r.partners} + ${r.buyers}</td><td>${r.people}</td><td>около ${r.reg}</td></tr>`).join('')}</table></div>`}`;
+}
+function sRaschet(){const p=P();
+ const inp=(k,l)=>`<div><p class="q" style="font-size:14px"><label for="c_${k}">${l}</label></p><input type="number" min="0" id="c_${k}" data-c="${k}" value="${calcVal(p,k)}"></div>`;
+ return `<h1>Расчёт</h1><p class="lead">Считаем вместе и спрашиваем: «Берём этот темп или сдвигаем срок?»</p>
+<div class="card"><div class="grid3">
+<div><p class="q" style="font-size:14px"><label for="c_start">Начинаем с</label></p><select id="c_start" data-c="start">${PERIODS.slice(0,11).map((t,i)=>`<option value="${i}"${calcVal(p,'start')===i?' selected':''}>${t}</option>`).join('')}</select></div>
+<div><p class="q" style="font-size:14px"><label for="c_term">За сколько периодов</label></p><select id="c_term" data-c="term">${[1,2,3,4,5,6,8].map(i=>`<option value="${i}"${calcVal(p,'term')===i?' selected':''}>${i}</option>`).join('')}</select></div>
+${inp('act','Активность зарегистрированных, %')}
+${inp('lo','Личный заказ, Б')}
+${inp('pb','Заказ партнёра, Б')}
+${inp('bb','Заказ покупателя, Б')}
+${inp('ball','Рублей за 1 балл в заказе')}
+</div></div>
+<div id="calc">${calcBlock(p)}</div>
+<h2>Маркетинг-план</h2>
+<div class="card scroll"><table><tr><th>Звание</th><th>Условие</th><th>Средний доход в месяц</th><th>Активных людей, примерно</th></tr>
+${ZV.slice(1,8).map((z,i)=>`<tr class="${calc(p).gi===i+1?'hl':''}"><td>${z[0]}</td><td>${z[1]}</td><td>${fmt(z[3]/12)} ₽</td><td>${z[4]}</td></tr>`).join('')}</table></div>
+<div class="note">Средний доход — справочный ориентир маркетинг-плана, не обещание. Количество активных — из плаката компании.</div>`}
+
+/* ---------- дорожная карта ---------- */
+function zones(p){
+ const rated=COMP.filter(c=>p.w[c.k]);
+ const chosen=COMP.filter(c=>(p.a.grow||[]).includes(c.k)).slice(0,3);
+ const grow=chosen.length?chosen:[...rated].sort((x,y)=>p.w[x.k]-p.w[y.k]).slice(0,2);
+ const strong=[...rated].filter(c=>p.w[c.k]>=6&&!grow.includes(c)).sort((x,y)=>p.w[y.k]-p.w[x.k]).slice(0,2);
+ return {grow,strong};
+}
+function actions(p){
+ const a=p.a,list=(a.channels||[]).map(k=>CH[k]&&CH[k].a).filter(Boolean);
+ if(a.smm==='start')list.push('Соцсети: оформить одну страницу и начать с двух постов в неделю');
+ if(a.smm==='no'&&!(a.channels||[]).some(k=>CH[k]&&CH[k].g==='offline'))list.push('Без соцсетей основной путь — личные разговоры и встречи: выберите хотя бы один из этих способов');
+ if(a.salesExp==='no')list.push('Опыта продаж пока нет: начните с рассказа о том, чем пользуетесь, первые три разговора отрепетируйте с наставником');
+ if(a.camera==='yes'||a.camera==='try')list.push('Одно короткое видео в неделю: продукт в деле');
+ if(a.public==='yes')list.push('Раз в период — встреча для группы');
+ return list;
+}
+function regular(p){
+ const h=num(p.a.hours);
+ const day=h&&h<=7?{t:'Каждый день, облегчённый ритм',l:['2 новых контакта','2 личных предложения','2 касания с клиентами','1 действие в клиентском чате','1 шаг для роста команды'],n:'Формула компании — 5–5–5–1–1. При таком количестве часов начинаем с 2–2–2–1–1, и срок цели, возможно, придётся сдвинуть.'}
+  :{t:'Каждый день, формула 5–5–5–1–1',l:['5 новых контактов','5 личных предложений','5 касаний с клиентами','1 действие в клиентском чате','1 шаг для роста команды'],n:''};
+ return {day,week:['Созвон лидеров в понедельник в 12:00 по Челябинску','30 минут с наставником','Один урок на платформе «Пространство роста»','Приглашения на бизнес-встречу'],
+  per:['Личный заказ 100 Б','Проверить ОЛГ и правило 60%','Разобрать, кто заказал, кто нет и кому помочь','Поставить цель на следующий период']};
+}
+const ul=l=>`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const fdate=s=>s?s.split('-').reverse().join('.'):'';
+function sKarta(){
+ const p=P(),a=p.a,c=calc(p),z=zones(p),r=regular(p),ch=actions(p);
+ const hours={3:'2–3 часа',7:'5–7 часов',15:'10–15 часов',25:'20 часов и больше'}[a.hours]||'—';
+ const zone=x=>`<div class="card"><h3>${x.n}${p.w[x.k]?` <span class="tag">${p.w[x.k]} из 10</span>`:''}</h3>${ul(x.a)}</div>`;
+ return `<div class="row noprint" style="margin-bottom:14px"><button class="btn" id="print">Распечатать или сохранить PDF</button><button class="btn ghost" id="copy">Скопировать текстом</button><span id="copied" class="tag" hidden>Скопировано</span></div>
+<div class="sheet" id="sheet">
+<h1>Дорожная карта${a.name?': '+esc(a.name):''}</h1>
+<p class="lead">FABERLIC · ${fdate(p.date)}${a.mentor?' · наставник '+esc(a.mentor):''}</p>
+<h2>Ваша цель</h2>
+<div class="card">${a.change?`<p>${esc(a.change)}</p>`:''}<p><b>${c.income?rub(c.income)+' в месяц':'Доход пока не назван'}</b>${a.when?' к сроку: '+esc(a.when):''}${a.forwhat?'. На что: '+esc(a.forwhat):''}</p>
+${c.gi>0?`<p>Ориентир по маркетинг-плану: <b>${esc(ZV[c.gi][0])}</b> (${esc(ZV[c.gi][1])}).</p>`:''}<p>Время: ${hours} в неделю.${a.fear?' Что может помешать: '+esc(a.fear):''}</p></div>
+${c.done?'':`<h2>Ближайший шаг: ${fmt(c.target)} Б в группе</h2>
+<div class="card scroll"><table><tr><th>Период</th><th>ОЛГ</th><th>Вы + партнёры + покупатели</th><th>Новых регистраций нарастающим итогом</th></tr>
+${c.rows.map(x=>`<tr><td>${x.per}</td><td>${fmt(x.olg)} Б</td><td>1 + ${x.partners} + ${x.buyers}</td><td>около ${x.reg}</td></tr>`).join('')}</table></div>`}
+${z.strong.length?`<h2>На что опираемся</h2><div class="card">${z.strong.map(x=>`<span class="tag">${x.n} ${p.w[x.k]} из 10</span>`).join(' ')}</div>`:''}
+${z.grow.length?`<h2>Что развиваем</h2><div class="grid">${z.grow.map(zone).join('')}</div>`:''}
+<h2>Как ищем людей</h2><div class="card">${ch.length?ul(ch):'<p>Способы пока не выбраны.</p>'}${a.circle?`<p><b>Первые разговоры:</b> ${esc(a.circle)}</p>`:''}</div>
+<h2>Что делать регулярно</h2>
+<div class="grid"><div class="card"><h3>${r.day.t}</h3>${ul(r.day.l)}${r.day.n?`<div class="note">${r.day.n}</div>`:''}</div>
+<div class="card"><h3>Каждую неделю</h3>${ul(r.week)}<h3 style="margin-top:14px">Каждый период</h3>${ul(r.per)}</div></div>
+<h2>New Level «Здоровье»</h2><div class="card">${ul(nlText(p,c))}<p class="hint" style="margin:8px 0 0">Условия на 18.11.2026. Если что-то расходится, верно то, что на сайте FABERLIC.</p></div>
+<h2>Платформа «Пространство роста»</h2><div class="card">${ul(['Зарегистрироваться: rost.aiustratova.ru','Отметить личный заказ: с 25 Б открывается «Мой план», со 100 Б — всё по званию, New Level и «Мой доход»','Заполнить «Мой план» → «Цель и план»'])}</div>
+<h2>Договорились</h2><div class="card"><p><b>Первый шаг:</b> ${esc(a.firstStep)||'______________________'}${a.firstDate?' — до '+fdate(a.firstDate):''}</p><p><b>Следующая встреча:</b> ${fdate(a.nextDate)||'______________'}</p></div>
+</div>
+<div class="noprint"><h2>Заполните в конце встречи</h2>
+${card(text('firstStep','Мой первый шаг','Одно действие своими словами'))}
+<div class="grid">${card(`<p class="q"><label for="f_firstDate">Сделать до</label></p><input type="date" id="f_firstDate" data-k="firstDate" data-re="1" value="${esc(a.firstDate)}">`)}
+${card(`<p class="q"><label for="f_nextDate">Следующая встреча</label></p><input type="date" id="f_nextDate" data-k="nextDate" data-re="1" value="${esc(a.nextDate)}">`)}</div>
+${card(text('notes','Заметки наставника','Не печатаются и не копируются',true))}</div>`;
+}
+
+/* ---------- список людей ---------- */
+function list(){
+ return `<h1>С кем разговариваем</h1><p class="lead">Ответы хранятся только в этом браузере на этом компьютере и никуда не отправляются. Время от времени скачивайте копию.</p>
+<div class="row" style="margin-bottom:18px"><button class="btn" id="add">Новый разговор</button><button class="btn ghost" id="export">Скачать копию ответов</button><label class="btn ghost" for="import">Загрузить копию</label><input type="file" id="import" accept=".json,application/json" hidden></div>
+${DB.people.length?DB.people.slice().reverse().map(p=>`<div class="card person"><div><b>${esc(p.a.name)||'Без имени'}</b><div class="hint" style="margin:0">${fdate(p.date)}${p.a.income?' · цель '+rub(num(p.a.income))+' в месяц':''}</div></div><span class="sp"></span><button class="btn small" data-open="${p.id}">Открыть</button><button class="btn ghost small" data-map="${p.id}">Дорожная карта</button><button class="btn ghost small" data-del="${p.id}">Удалить</button></div>`).join(''):'<div class="card">Пока никого нет. Нажмите «Новый разговор».</div>'}`;
+}
+
+/* ---------- отрисовка ---------- */
+const $=s=>document.querySelector(s);
+function render(keep){
+ const y=window.scrollY,p=P();
+ $('#nav').innerHTML=p?STEPS.map((t,i)=>`<button class="${i===step?'on':''}" data-step="${i}">${i+1}. ${t}</button>`).join(''):'';
+ $('#toList').hidden=!p;
+ $('#who').textContent=p?(p.a.name||'Новый человек'):'';
+ $('#app').innerHTML=!p?list():[sZnakomstvo,sCel,sKanaly,sKoleso,sRaschet,sKarta][step]()+`<div class="foot">${step?'<button class="btn ghost" data-step="'+(step-1)+'">← Назад</button>':'<span></span>'}${step<STEPS.length-1?'<button class="btn" data-step="'+(step+1)+'">Дальше: '+STEPS[step+1]+' →</button>':''}</div>`;
+ window.scrollTo(0,keep?y:0);
+}
+function sheetText(){return $('#sheet').innerText.replace(/\n{3,}/g,'\n\n')}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset;
+ if(t.id==='toList'){cur=null;render();}
+ else if(t.id==='add'){const p=newPerson();DB.people.push(p);save();cur=p.id;step=0;render();}
+ else if(d.open){cur=d.open;step=0;render();}
+ else if(d.map){cur=d.map;step=5;render();}
+ else if(d.del){const p=DB.people.find(x=>x.id===d.del);if(confirm('Удалить ответы: '+(p.a.name||'без имени')+'? Вернуть их можно только из скачанной копии.')){DB.people=DB.people.filter(x=>x.id!==d.del);save();render(true);}}
+ else if(d.step!==undefined){step=+d.step;render();}
+ else if(d.chip){const a=A(),k=d.chip,v=d.v;if(d.multi){const s=new Set(a[k]||[]);s.has(v)?s.delete(v):s.add(v);a[k]=[...s];}else a[k]=a[k]===v?'':v;save();render(true);}
+ else if(t.id==='print'){window.print();}
+ else if(t.id==='copy'){const txt=sheetText(),ok=()=>{$('#copied').hidden=false};
+  const old=()=>{const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()};
+  navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):old();}
+ else if(t.id==='export'){const b=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='razgovory-o-tseli-'+new Date().toLocaleDateString('sv')+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000);}
+});
+document.addEventListener('input',e=>{
+ const d=e.target.dataset;const p=P();if(!p)return;
+ if(d.k){p.a[d.k]=e.target.value;save();if(d.k==='name')$('#who').textContent=p.a.name||'Новый человек';}
+ else if(d.w){p.w[d.w]=+e.target.value;save();$('#v_'+d.w).textContent=e.target.value;$('#wheel').innerHTML=wheelSvg();}
+ else if(d.c){p.c[d.c]=e.target.value;save();$('#calc').innerHTML=calcBlock(p);}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='import'){const f=e.target.files[0];if(!f)return;f.text().then(s=>{const j=JSON.parse(s);if(!Array.isArray(j.people))throw 0;
+   const ids=new Set(DB.people.map(p=>p.id));
+   j.people.filter(p=>p&&typeof p.id==='string'&&/^p[a-z0-9]+$/.test(p.id)&&!ids.has(p.id)).forEach(p=>DB.people.push({id:p.id,date:/^\d{4}-\d\d-\d\d$/.test(p.date)?p.date:'',a:p.a||{},w:Object.fromEntries(Object.entries(p.w||{}).map(([k,v])=>[k,Math.min(10,Math.max(0,parseInt(v)||0))])),c:p.c||{}}));
+   save();render();}).catch(()=>alert('Не получилось прочитать файл. Нужна копия, скачанная из этой страницы.'));}
+ else if(e.target.dataset.re)render(true);
+ else if(e.target.dataset.k==='firstStep')render(true);
+});
+render();
+</script>
+</body>
+</html>
