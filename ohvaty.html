@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мои охваты · FABERLIC</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--line:#F1D6DE;--line2:#F5E7EC;--berry:#E10054;--berry2:#C4004A;--bg:#FDF0F3;--lav:#EFEAFC;--navy:#222B45;--muted:#6B7288;--gold:#FFF4D6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#FBF8F9;color:var(--navy);font-size:16px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+header{background:#fff;border-bottom:1px solid var(--line2);position:sticky;top:0;z-index:5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.top b{font-size:18px}
+.top .who{color:var(--muted);font-size:14px}
+.top .sp{margin-left:auto}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px}
+nav button{border:1px solid var(--line);background:#fff;border-radius:22px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+nav button:hover{border-color:var(--berry);color:var(--berry)}
+nav button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+main{padding:24px 0 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:28px 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.q{font-weight:700;margin:0 0 8px;font-size:16.5px}
+.hint{color:var(--muted);font-size:14px;margin:-4px 0 8px}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--berry);outline-offset:1px;border-color:var(--berry)}
+button:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:22px;padding:9px 15px;cursor:pointer;font-size:15px}
+.chip:hover{border-color:var(--berry)}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--berry);border-color:var(--berry);color:#fff;font-weight:600}
+.btn{border:0;background:var(--berry);color:#fff;border-radius:14px;padding:11px 20px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--berry2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--berry);color:var(--berry)}
+.btn:active{transform:scale(.98)}
+.btn.small{padding:7px 13px;font-size:14px;border-radius:11px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.foot{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.person{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.person .sp{margin-left:auto}
+.wheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.wheel svg{width:100%;height:auto;display:block}
+@media (min-width:761px){#wheel{position:sticky;top:128px}}
+.comp{padding:9px 0;border-bottom:1px solid var(--line2)}
+.comp:last-child{border:0}
+.comp .row{justify-content:space-between}
+.comp b{font-size:15.5px}
+.comp .d{font-size:13px;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:7px}
+.num{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 0;font-size:14px;cursor:pointer}
+.num:hover{border-color:var(--c);color:var(--c)}
+.num:active{transform:scale(.94)}
+.num.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tr.hl td{background:var(--bg);font-weight:700}
+.scroll{overflow-x:auto}
+.note{background:var(--gold);border-radius:14px;padding:12px 16px;font-size:14.5px;margin:12px 0}
+.tag{display:inline-block;background:var(--lav);border-radius:14px;padding:3px 11px;font-size:13px;font-weight:700}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.kpi{font-size:26px;font-weight:800;display:block}
+.sheet h2{color:var(--berry);border-bottom:2px solid var(--line);padding-bottom:4px}
+@media (max-width:760px){.grid,.grid3,.wheel{grid-template-columns:minmax(0,1fr)}h1{font-size:23px}}
+.pf{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.pf h3{font-size:15.5px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.f label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpis .card{margin:0;padding:14px 16px;font-size:13.5px;color:var(--muted)}
+.kpis .kpi{color:var(--navy)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bar{height:8px;background:var(--berry);border-radius:5px;min-width:2px}
+@media (max-width:760px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><b>Мои охваты</b><span class="who">контент и результат</span></div>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<script>
+'use strict';
+const PL={tg:'Telegram',vk:'ВКонтакте',ok:'Одноклассники',ig:'Instagram',yt:'YouTube',max:'MAX'};
+const M=[['reach','Охват'],['likes','Реакции'],['comm','Комментарии'],['dm','Написали лично'],['app','Заявки']];
+const D=[['talks','Личных разговоров'],['offers','Сделано предложений'],['regs','Новых регистраций'],['orderB','Заказы группы, Б']];
+const TOPICS=['Моя жизнь','Отзыв о продукте','Здоровье','Красота и уход','Дом','Бизнес и доход','Обучение и ИИ','Акция'];
+const FORMATS=['Пост','Фото','Короткое видео','Кружочек','Сторис','Длинное видео','Эфир'];
+const STATUS=['Идея','Готовлю','Опубликовано'];
+const TABS=['Публикация','Разговоры за день','Итоги','Идеи','Где взять цифры'];
+const KEY=['fl','ohvaty','v1'].join('-');
+let DB={pubs:[],days:[],ideas:[]};
+try{DB=Object.assign(DB,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+let tab=0,edit=null,range=7;
+const $=s=>document.querySelector(s);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){alert('Браузер не даёт сохранить. Скачайте копию на вкладке «Итоги».')}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return isFinite(n)&&n>0?n:0};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const today=()=>new Date().toLocaleDateString('sv');
+const fdate=d=>d?d.split('-').reverse().join('.'):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const opts=(l,v)=>l.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+const sum=(pub,k)=>Object.values(pub.p).reduce((s,x)=>s+num(x[k]),0);
+
+function sPub(){
+ const e=DB.pubs.find(x=>x.id===edit)||{date:today(),title:'',topic:TOPICS[0],format:FORMATS[0],p:{}};
+ const last=DB.pubs.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
+ return `<h1>${edit?'Правлю публикацию':'Новая публикация'}</h1><p class="lead">Один пост или ролик — сразу все площадки, где он вышел. Охват удобно дописать через 2–3 дня: нажмите «Изменить».</p>
+<form id="pub" class="card"><div class="grid3">
+<div class="f"><label for="date">Дата</label><input type="date" id="date" value="${e.date}" required></div>
+<div class="f"><label for="topic">Тема</label><select id="topic">${opts(TOPICS,e.topic)}</select></div>
+<div class="f"><label for="format">Формат</label><select id="format">${opts(FORMATS,e.format)}</select></div></div>
+<p class="f" style="margin:12px 0"><label for="title">О чём (коротко)</label><input type="text" id="title" value="${esc(e.title)}" placeholder="Например: попробовала новый крем, первая неделя"></p>
+<p class="q">Где вышло</p><div class="chips" style="margin-bottom:12px">${Object.entries(PL).map(([k,n])=>`<button type="button" class="chip${e.p[k]?' on':''}" data-pl="${k}" aria-pressed="${!!e.p[k]}">${n}</button>`).join('')}</div>
+${Object.entries(PL).map(([k,n])=>`<div class="pf" data-box="${k}"${e.p[k]?'':' hidden'}><h3>${n}</h3><div class="five">${M.map(([m,l])=>`<div class="f"><label for="${k}_${m}">${l}</label><input type="number" min="0" id="${k}_${m}" value="${e.p[k]&&e.p[k][m]!==undefined?esc(e.p[k][m]):''}"></div>`).join('')}</div></div>`).join('')}
+<div class="row"><button class="btn" type="submit">${edit?'Сохранить изменения':'Записать'}</button>${edit?'<button class="btn ghost" type="button" id="cancel">Отменить</button>':''}<span id="msg" class="tag" hidden></span></div></form>
+<h2>Мои публикации</h2>${last.length?`<div class="card scroll"><table><tr><th>Дата</th><th>О чём</th><th>Площадки</th><th class="n">Охват</th><th class="n">Заявки</th><th></th></tr>${last.map(x=>`<tr><td>${fdate(x.date)}</td><td>${esc(x.title)||'—'}<div class="hint" style="margin:0">${x.topic} · ${x.format}</div></td><td>${Object.keys(x.p).map(k=>PL[k]).join(', ')}</td><td class="n">${fmt(sum(x,'reach'))}</td><td class="n">${fmt(sum(x,'app'))}</td><td class="n"><button class="btn ghost small" data-edit="${x.id}">Изменить</button> <button class="btn ghost small" data-del="${x.id}">Удалить</button></td></tr>`).join('')}</table></div>`:'<div class="card">Пока пусто. Запишите первую публикацию.</div>'}`;
+}
+let dayDate=today();
+function sDay(){
+ const d=DB.days.find(x=>x.date===dayDate)||{};
+ return `<h1>Разговоры за день</h1><p class="lead">То, что происходит вживую и в личных сообщениях.</p>
+<form id="day" class="card"><p class="f" style="max-width:220px"><label for="ddate">Дата</label><input type="date" id="ddate" value="${dayDate}" required></p>
+<div class="grid">${D.map(([k,l])=>`<div class="f"><label for="d_${k}">${l}</label><input type="number" min="0" id="d_${k}" value="${d[k]!==undefined?esc(d[k]):''}"></div>`).join('')}</div>
+<p class="f"><label for="d_note">Что заметили</label><textarea id="d_note" placeholder="Какие вопросы задавали, что заинтересовало">${esc(d.note||'')}</textarea></p>
+<div class="row"><button class="btn" type="submit">Записать день</button><span id="msg" class="tag" hidden></span></div></form>`;
+}
+const since=()=>{if(!range)return '0000';const d=new Date();d.setDate(d.getDate()-range+1);return d.toLocaleDateString('sv')};
+function group(pubs,key){const g={};pubs.forEach(x=>{const k=x[key];g[k]=g[k]||{n:0,reach:0,resp:0};g[k].n++;g[k].reach+=sum(x,'reach');g[k].resp+=sum(x,'dm')+sum(x,'app')});return Object.entries(g).sort((a,b)=>b[1].reach/b[1].n-a[1].reach/a[1].n)}
+function sSum(){
+ const s=since(),pubs=DB.pubs.filter(x=>x.date>=s&&x.date<=today()),days=DB.days.filter(x=>x.date>=s&&x.date<=today());
+ const tot=k=>pubs.reduce((a,x)=>a+sum(x,k),0),dt=k=>days.reduce((a,x)=>a+num(x[k]),0);
+ const byPl=Object.keys(PL).map(k=>{const l=pubs.filter(x=>x.p[k]);const r={k,n:l.length};M.forEach(([m])=>r[m]=l.reduce((a,x)=>a+num(x.p[k][m]),0));return r}).filter(r=>r.n);
+ const max=Math.max(1,...byPl.map(r=>r.reach/r.n));
+ const avg=(t,h)=>`<div class="card scroll"><table><tr><th>${h}</th><th class="n">Публикаций</th><th class="n">Средний охват</th><th class="n">Написали + заявки</th></tr>${t.map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.n}</td><td class="n">${fmt(v.reach/v.n)}</td><td class="n">${fmt(v.resp)}</td></tr>`).join('')}</table></div>`;
+ const best=pubs.slice().sort((a,b)=>(sum(b,'dm')+sum(b,'app'))-(sum(a,'dm')+sum(a,'app'))||sum(b,'reach')-sum(a,'reach')).slice(0,3);
+ return `<h1>Итоги</h1><div class="chips" style="margin-bottom:14px">${[[1,'Сегодня'],[7,'7 дней'],[30,'30 дней'],[0,'Всё время']].map(([v,n])=>`<button class="chip${range===v?' on':''}" data-range="${v}">${n}</button>`).join('')}</div>
+<div class="kpis">${[['Публикаций',pubs.length],['Охват',tot('reach')],['Написали лично',tot('dm')],['Заявки',tot('app')],...D.map(([k,l])=>[l,dt(k)])].map(([l,v])=>`<div class="card">${l}<span class="kpi">${fmt(v)}</span></div>`).join('')}</div>
+${pubs.length?`<h2>По площадкам</h2><div class="card scroll"><table><tr><th>Площадка</th><th class="n">Публикаций</th>${M.map(([,l])=>`<th class="n">${l}</th>`).join('')}<th style="width:22%">Средний охват</th></tr>${byPl.map(r=>`<tr><td>${PL[r.k]}</td><td class="n">${r.n}</td>${M.map(([m])=>`<td class="n">${fmt(r[m])}</td>`).join('')}<td><div class="bar" style="width:${r.reach/r.n/max*100}%"></div>${fmt(r.reach/r.n)}</td></tr>`).join('')}</table></div>
+<h2>Что заходит лучше</h2>${avg(group(pubs,'topic'),'Тема')}${avg(group(pubs,'format'),'Формат')}
+<h2>Три лучшие публикации по отклику</h2><div class="card">${best.map((x,i)=>`<p style="margin:6px 0"><b>${i+1}. ${esc(x.title)||x.topic}</b> — ${fdate(x.date)}, охват ${fmt(sum(x,'reach'))}, написали ${fmt(sum(x,'dm'))}, заявок ${fmt(sum(x,'app'))}</p>`).join('')}</div>`:'<div class="card">За этот срок публикаций нет.</div>'}
+<h2>Копия данных</h2><p class="hint">Всё хранится только в этом браузере и никуда не отправляется. Скачивайте копию раз в неделю.</p>
+<div class="row"><button class="btn ghost" id="csv">Таблица для Excel</button><button class="btn ghost" id="export">Скачать копию</button><label class="btn ghost" for="import">Загрузить копию</label><input type="file" id="import" accept=".json,application/json" hidden></div>`;
+}
+function sIdeas(){
+ return `<h1>Идеи и план</h1><p class="lead">Записали мысль — потом довели до публикации.</p>
+<form id="idea" class="card"><div class="row"><input type="text" id="itext" placeholder="О чём можно рассказать" style="flex:1;min-width:200px" required><button class="btn" type="submit">Добавить</button></div></form>
+${STATUS.map(st=>{const l=DB.ideas.filter(i=>i.status===st);return l.length?`<h2>${st}</h2>${l.map(i=>`<div class="card person"><div>${esc(i.text)}</div><span class="sp"></span><select data-st="${i.id}" style="width:auto" aria-label="Статус">${opts(STATUS,i.status)}</select><button class="btn ghost small" data-idel="${i.id}">Удалить</button></div>`).join('')}`:''}).join('')}`;
+}
+function sHelp(){
+ return `<h1>Где взять цифры</h1><div class="card">${[['Telegram','Значок глаза под постом в своём канале. Реакции и комментарии там же.'],['ВКонтакте','Значок глаза под записью. В сообществе есть раздел статистики.'],['Одноклассники','Под записью: просмотры, «классы», комментарии.'],['Instagram','«Посмотреть статистику» под публикацией. Нужен профессиональный аккаунт.'],['YouTube','Творческая студия: раздел аналитики.'],['MAX','Значок просмотров под постом в канале, если он есть.']].map(([a,b])=>`<p><b>${a}.</b> ${b}</p>`).join('')}</div>
+<div class="note">Сейчас цифры вносятся вручную. Автоматический сбор из соцсетей пока не подключён.</div>`;
+}
+function render(){
+ $('#nav').innerHTML=TABS.map((t,i)=>`<button class="${i===tab?'on':''}" data-tab="${i}">${t}</button>`).join('');
+ $('#app').innerHTML=[sPub,sDay,sSum,sIdeas,sHelp][tab]();
+}
+const flash=t=>{const m=$('#msg');m.textContent=t;m.hidden=false};
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.tab!==undefined){tab=+d.tab;edit=null;render()}
+ else if(d.pl){const on=t.classList.toggle('on');t.setAttribute('aria-pressed',on);document.querySelector(`[data-box="${d.pl}"]`).hidden=!on}
+ else if(d.range!==undefined){range=+d.range;render()}
+ else if(d.edit){edit=d.edit;render();window.scrollTo(0,0)}
+ else if(d.del){if(confirm('Удалить эту публикацию?')){DB.pubs=DB.pubs.filter(x=>x.id!==d.del);if(edit===d.del)edit=null;save();render()}}
+ else if(d.idel){if(confirm('Удалить идею?')){DB.ideas=DB.ideas.filter(x=>x.id!==d.idel);save();render()}}
+ else if(t.id==='cancel'){edit=null;render()}
+ else if(t.id==='export')download('moi-ohvaty-'+today()+'.json',JSON.stringify(DB,null,1),'application/json');
+ else if(t.id==='csv'){
+  const q=v=>{let s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const rows=[['Дата','О чём','Тема','Формат','Площадка',...M.map(m=>m[1])]];
+  DB.pubs.forEach(x=>Object.entries(x.p).forEach(([k,v])=>rows.push([fdate(x.date),x.title,x.topic,x.format,PL[k],...M.map(([m])=>num(v[m]))])));
+  download('moi-ohvaty-'+today()+'.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv');
+ }
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='pub'){
+  const p={};document.querySelectorAll('[data-pl].on').forEach(c=>{const k=c.dataset.pl;p[k]={};M.forEach(([m])=>{const v=$(`#${k}_${m}`).value;if(v!=='')p[k][m]=num(v)})});
+  if(!Object.keys(p).length)return flash('Отметьте, где вышла публикация');
+  const rec={id:edit||uid(),date:$('#date').value,title:$('#title').value.trim(),topic:$('#topic').value,format:$('#format').value,p};
+  const i=DB.pubs.findIndex(x=>x.id===rec.id);if(i<0)DB.pubs.push(rec);else DB.pubs[i]=rec;
+  edit=null;save();render();flash('Записано');
+ }else if(e.target.id==='day'){
+  const rec={date:$('#ddate').value,note:$('#d_note').value.trim()};D.forEach(([k])=>{const v=$('#d_'+k).value;if(v!=='')rec[k]=num(v)});
+  DB.days=DB.days.filter(x=>x.date!==rec.date).concat(rec);save();flash('Записано');
+ }else if(e.target.id==='idea'){
+  DB.ideas.push({id:uid(),text:$('#itext').value.trim(),status:STATUS[0]});save();render();
+ }
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='ddate'&&t.value){dayDate=t.value;render()}
+ else if(t.dataset.st){DB.ideas.find(i=>i.id===t.dataset.st).status=t.value;save();render()}
+ else if(t.id==='import'&&t.files[0]){
+  t.files[0].text().then(x=>{const j=JSON.parse(x);if(!Array.isArray(j.pubs))throw 0;
+   const merge=(a,b,k)=>{const m=new Map(a.map(v=>[v[k],v]));(b||[]).forEach(v=>m.set(v[k],v));return [...m.values()]};
+   const ok=j.pubs.every(v=>v&&typeof v.id==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.date)&&v.p&&Object.keys(v.p).every(k=>PL[k])&&TOPICS.includes(v.topic)&&FORMATS.includes(v.format));
+   if(!ok)throw 0;
+   DB={pubs:merge(DB.pubs,j.pubs,'id'),days:merge(DB.days,j.days,'date'),ideas:merge(DB.ideas,j.ideas,'id')};save();render();alert('Копия загружена');
+  }).catch(()=>alert('Это не похоже на копию из «Моих охватов».'));
+ }
+});
+render();
+</script>
+</body>
+</html>
