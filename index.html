@@ -60,7 +60,11 @@ button:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
 .comp .row{justify-content:space-between}
 .comp b{font-size:15.5px}
 .comp .d{font-size:13px;color:var(--muted)}
-input[type=range]{width:100%;accent-color:var(--berry)}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:7px}
+.num{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 0;font-size:14px;cursor:pointer}
+.num:hover{border-color:var(--c);color:var(--c)}
+.num:active{transform:scale(.94)}
+.num.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:800}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
 th{font-size:13px;color:var(--muted);font-weight:600}
@@ -73,14 +77,32 @@ li{margin:3px 0}
 .kpi{font-size:26px;font-weight:800;display:block}
 .sheet h2{color:var(--berry);border-bottom:2px solid var(--line);padding-bottom:4px}
 @media (max-width:760px){.grid,.grid3,.wheel{grid-template-columns:minmax(0,1fr)}h1{font-size:23px}}
+#handout{display:none}
+.blank{display:inline-block;width:60mm;border-bottom:1px solid #999;height:1em}
+@page{size:A4;margin:11mm}
 @media print{
-  header,.noprint,.foot{display:none!important}
-  body{background:#fff;font-size:12.5pt}
-  main{padding:0}
-  .card{break-inside:avoid;border-color:#ddd}
-  .grid{grid-template-columns:1fr 1fr}
-  h2{break-after:avoid}
+  header,main{display:none!important}
+  body{background:#fff;font-size:10.5pt;line-height:1.35}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #handout{display:block}
+  .hh{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;border-bottom:3px solid var(--berry);padding-bottom:2mm;margin-bottom:3mm}
+  .hh h1{font-size:19pt;margin:0}
+  .brand{color:var(--berry);font-weight:800;font-size:10pt;letter-spacing:.04em;text-transform:uppercase}
+  .meta{text-align:right;color:var(--muted)}
+  #handout h2{font-size:12pt;color:var(--berry);margin:4mm 0 1.5mm;break-after:avoid}
+  .t{width:100%;border-collapse:collapse;font-size:10pt}
+  .t th,.t td{border:1px solid #D9C3CB;padding:1.6mm 2.2mm;text-align:left;vertical-align:top;color:var(--navy)}
+  .t th{background:var(--bg);font-weight:700;font-size:9.5pt}
+  .t:not(.g) th{width:38mm}
+  .t tr{break-inside:avoid}
+  .three th,.three td{width:33.3%}
+  .t ul{margin:0;padding-left:4.5mm}
+  .t li{margin:.4mm 0}
+  .keep{break-inside:avoid}
+  .dev{display:block}
+  .dw{width:112mm;margin:0 auto 2mm}
+  .dw svg{width:100%;height:auto;display:block}
+  .small{font-size:8.5pt;color:var(--muted);margin-top:1mm}
 }
 </style>
 </head>
@@ -90,6 +112,7 @@ li{margin:3px 0}
   <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="app"></main>
+<div id="handout"></div>
 
 <script>
 'use strict';
@@ -187,17 +210,26 @@ ${card(text('circle','С кем вы можете поговорить в бли
 ${card(chips('learn','Чему хочется научиться?',[['sell','Продавать без неловкости'],['invite','Приглашать в команду'],['posts','Писать посты'],['video','Снимать видео'],['ai','Работать с ИИ'],['lead','Вести команду'],['speak','Выступать'],['health','Разбираться в здоровье']],true))}
 ${card(text('learnText','Что ещё?'))}`}
 
-function wheelSvg(){const p=P(),N=COMP.length,cx=250,cy=210,R=145;const pt=(i,v)=>{const an=-Math.PI/2+2*Math.PI*i/N;return [cx+Math.cos(an)*R*v/10,cy+Math.sin(an)*R*v/10]};
- let s='';for(const l of [2,4,6,8,10])s+=`<polygon points="${COMP.map((c,i)=>pt(i,l).join(',')).join(' ')}" fill="none" stroke="#F1D6DE"/>`;
- COMP.forEach((c,i)=>{const [x,y]=pt(i,10);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#F1D6DE"/>`;const [tx,ty]=pt(i,12);const an=Math.cos(-Math.PI/2+2*Math.PI*i/N);s+=`<text x="${tx}" y="${ty+4}" font-size="13" font-weight="600" fill="#222B45" text-anchor="${Math.abs(an)<.3?'middle':an>0?'start':'end'}">${c.s} ${p.w[c.k]||''}</text>`});
- s+=`<polygon points="${COMP.map((c,i)=>pt(i,p.w[c.k]||0).join(',')).join(' ')}" fill="rgba(225,0,84,.22)" stroke="#E10054" stroke-width="2.5"/>`;
- COMP.forEach((c,i)=>{if(p.w[c.k]){const [x,y]=pt(i,p.w[c.k]);s+=`<circle cx="${x}" cy="${y}" r="4" fill="#E10054"/>`}});
- return `<svg viewBox="-60 0 620 420" role="img" aria-label="Колесо лидерских компетенций">${s}</svg>`}
-
-function sKoleso(){const p=P();return `<h1>Колесо лидера</h1><p class="lead">Оцените от 1 до 10, как это получается сейчас. 1 — пока никак, 10 — могу обучать других.</p>
+const COLORS=['#E10054','#C2387B','#8E44AD','#4B5FB8','#1F8A9E','#3E9B6E','#D99A13','#E8663C'];
+function wheelSvg(w){
+ const N=COMP.length,cx=310,cy=235,R=160,step=2*Math.PI/N;
+ const xy=(an,r)=>[(cx+Math.cos(an)*r).toFixed(1),(cy+Math.sin(an)*r).toFixed(1)];
+ const sector=(a0,a1,r)=>`M${cx},${cy} L${xy(a0,r)} A${r},${r} 0 0 1 ${xy(a1,r)} Z`;
+ let s='';
+ COMP.forEach((c,i)=>{const a0=-Math.PI/2+step*i,a1=a0+step,am=a0+step/2,v=w[c.k]||0,col=COLORS[i];
+  s+=`<path d="${sector(a0,a1,R)}" fill="${col}" fill-opacity=".09"/>`;
+  if(v)s+=`<path d="${sector(a0,a1,R*v/10)}" fill="${col}" fill-opacity=".85"/>`;
+  const [tx,ty]=xy(am,R+16),cos=Math.cos(am),anchor=cos>0?'start':'end',dy=Math.sin(am)*8;
+  s+=`<text x="${tx}" y="${+ty+dy}" font-size="14" font-weight="700" fill="#222B45" text-anchor="${anchor}">${c.s}</text><text x="${tx}" y="${+ty+dy+18}" font-size="15" font-weight="800" fill="${col}" text-anchor="${anchor}">${v?v+' из 10':'—'}</text>`;
+ });
+ for(let l=1;l<=10;l++)s+=`<circle cx="${cx}" cy="${cy}" r="${R*l/10}" fill="none" stroke="${l===10?'#222B45':'#fff'}" stroke-width="${l===10?1.5:1}"/>`;
+ COMP.forEach((c,i)=>{s+=`<line x1="${cx}" y1="${cy}" x2="${xy(-Math.PI/2+step*i,R)[0]}" y2="${xy(-Math.PI/2+step*i,R)[1]}" stroke="#fff" stroke-width="3"/>`});
+ return `<svg viewBox="0 0 620 480" role="img" aria-label="Колесо лидерских компетенций">${s}</svg>`;
+}
+function sKoleso(){const p=P();return `<h1>Колесо лидера</h1><p class="lead">Как это получается сейчас: 1 — пока никак, 10 — могу обучать других.</p>
 <div class="wheel">
-<div class="card">${COMP.map(c=>`<div class="comp"><div class="row"><b><label for="w_${c.k}">${c.n}</label></b><span class="tag" id="v_${c.k}">${p.w[c.k]||'—'}</span></div><div class="d">${c.d}</div><input type="range" min="1" max="10" id="w_${c.k}" data-w="${c.k}" value="${p.w[c.k]||1}"></div>`).join('')}</div>
-<div class="card" id="wheel">${wheelSvg()}</div>
+<div class="card">${COMP.map((c,i)=>`<div class="comp"><b>${c.n}</b><div class="d">${c.d}</div><div class="nums" role="group" aria-label="${c.n}">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<button type="button" class="num${p.w[c.k]===v?' on':''}" aria-pressed="${p.w[c.k]===v}" style="--c:${COLORS[i]}" data-w="${c.k}" data-n="${v}">${v}</button>`).join('')}</div></div>`).join('')}</div>
+<div class="card" id="wheel">${wheelSvg(p.w)}</div>
 </div>
 ${card(chips('grow','Что развиваем первым?',COMP.map(c=>[c.k,c.n]),true,'Выберите две зоны. Без выбора в карту попадут две самые низкие оценки.'))}`}
 
@@ -295,7 +327,7 @@ function sKarta(){
  const p=P(),a=p.a,c=calc(p),z=zones(p),r=regular(p),ch=actions(p);
  const hours={3:'2–3 часа',7:'5–7 часов',15:'10–15 часов',25:'20 часов и больше'}[a.hours]||'—';
  const zone=x=>`<div class="card"><h3>${x.n}${p.w[x.k]?` <span class="tag">${p.w[x.k]} из 10</span>`:''}</h3>${ul(x.a)}</div>`;
- return `<div class="row noprint" style="margin-bottom:14px"><button class="btn" id="print">Распечатать или сохранить PDF</button><button class="btn ghost" id="copy">Скопировать текстом</button><span id="copied" class="tag" hidden>Скопировано</span></div>
+ return `<div class="row noprint" style="margin-bottom:14px"><button class="btn" id="print">PDF для человека</button><button class="btn ghost" id="copy">Скопировать текстом</button><span id="copied" class="tag" hidden>Скопировано</span></div>
 <div class="sheet" id="sheet">
 <h1>Дорожная карта${a.name?': '+esc(a.name):''}</h1>
 <p class="lead">FABERLIC · ${fdate(p.date)}${a.mentor?' · наставник '+esc(a.mentor):''}</p>
@@ -321,6 +353,32 @@ ${card(text('firstStep','Мой первый шаг','Одно действие 
 ${card(`<p class="q"><label for="f_nextDate">Следующая встреча</label></p><input type="date" id="f_nextDate" data-k="nextDate" data-re="1" value="${esc(a.nextDate)}">`)}</div>
 ${card(text('notes','Заметки наставника','Не печатаются и не копируются',true))}</div>`;
 }
+
+/* ---------- лист для человека (только печать и PDF) ---------- */
+function handout(p){
+ const a=p.a,c=calc(p),z=zones(p),r=regular(p),ch=actions(p);
+ const hours={3:'2–3 часа',7:'5–7 часов',15:'10–15 часов',25:'20 часов и больше'}[a.hours]||'';
+ const line=v=>v?esc(v):'<span class="blank"></span>';
+ const row=(h,b)=>`<tr><th>${h}</th><td>${b}</td></tr>`;
+ const rated=COMP.some(x=>p.w[x.k]);
+ return `<div class="hh"><div><div class="brand">FABERLIC · моя дорожная карта</div><h1>${a.name?esc(a.name):'<span class="blank"></span>'}</h1></div><div class="meta">${fdate(p.date)}<br>Наставник: ${line(a.mentor)}</div></div>
+<table class="t">${row('Моя цель',`${a.change?esc(a.change)+'<br>':''}<b>${c.income?rub(c.income)+' в месяц':'Доход: ________'}</b>${a.when?' · срок: '+esc(a.when):''}${a.forwhat?' · на что: '+esc(a.forwhat):''}`)}
+${row('Звание-ориентир',c.gi>0?`${esc(ZV[c.gi][0])} (${esc(ZV[c.gi][1])})`:line(''))}
+${row('Время в неделю',line(hours))}</table>
+${c.done?'':`<h2>Мой путь к ${fmt(c.target)} Б в группе</h2>
+<table class="t g"><tr><th>Период</th><th>ОЛГ план</th><th>ОЛГ факт</th><th>Партнёров</th><th>Покупателей</th><th>Регистраций всего, план</th><th>Факт</th></tr>
+${c.rows.map(x=>`<tr><td>${x.per}</td><td>${fmt(x.olg)} Б</td><td></td><td>${x.partners}</td><td>${x.buyers}</td><td>около ${x.reg}</td><td></td></tr>`).join('')}</table>`}
+<h2>Что я делаю</h2>
+<table class="t g three"><tr><th>Каждый день</th><th>Каждую неделю</th><th>Каждый период</th></tr><tr><td>${ul(r.day.l)}</td><td>${ul(r.week)}</td><td>${ul(r.per)}</td></tr></table>
+<h2>Как я ищу людей</h2>
+<table class="t">${row('Мои способы',ch.length?ul(ch):line(''))}${row('Первые разговоры',line(a.circle))}</table>
+<div class="keep"><h2>Моё развитие</h2>
+<div class="dev">${rated?`<div class="dw">${wheelSvg(p.w)}</div>`:''}<table class="t g"><tr><th>Что развиваю</th><th>Что делаю</th></tr>
+${z.grow.length?z.grow.map(x=>`<tr><td><b>${x.n}</b>${p.w[x.k]?'<br>'+p.w[x.k]+' из 10':''}</td><td>${ul(x.a)}</td></tr>`).join(''):'<tr><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>'}</table></div></div>
+<div class="keep"><h2>New Level «Здоровье»</h2><table class="t"><tr><td>${ul(nlText(p,c))}<div class="small">Условия на 18.11.2026. Если что-то расходится, верно то, что на сайте FABERLIC.</div></td></tr></table></div>
+<div class="keep"><h2>Договорились</h2><table class="t">${row('Мой первый шаг',line(a.firstStep))}${row('Сделать до',line(fdate(a.firstDate)))}${row('Следующая встреча',line(fdate(a.nextDate)))}${row('Платформа обучения','rost.aiustratova.ru')}</table></div>`;
+}
+function printCard(){const p=P();$('#handout').innerHTML=handout(p);const t=document.title;document.title='Дорожная карта'+(p.a.name?' — '+p.a.name:'');window.print();document.title=t;}
 
 /* ---------- список людей ---------- */
 function list(){
@@ -349,9 +407,10 @@ document.addEventListener('click',e=>{
  else if(d.open){cur=d.open;step=0;render();}
  else if(d.map){cur=d.map;step=5;render();}
  else if(d.del){const p=DB.people.find(x=>x.id===d.del);if(confirm('Удалить ответы: '+(p.a.name||'без имени')+'? Вернуть их можно только из скачанной копии.')){DB.people=DB.people.filter(x=>x.id!==d.del);save();render(true);}}
+ else if(d.w){const p=P();p.w[d.w]=p.w[d.w]===+d.n?0:+d.n;save();render(true);}
  else if(d.step!==undefined){step=+d.step;render();}
  else if(d.chip){const a=A(),k=d.chip,v=d.v;if(d.multi){const s=new Set(a[k]||[]);s.has(v)?s.delete(v):s.add(v);a[k]=[...s];}else a[k]=a[k]===v?'':v;save();render(true);}
- else if(t.id==='print'){window.print();}
+ else if(t.id==='print'){printCard();}
  else if(t.id==='copy'){const txt=sheetText(),ok=()=>{$('#copied').hidden=false};
   const old=()=>{const x=document.createElement('textarea');x.value=txt;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();ok()};
   navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):old();}
@@ -360,7 +419,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  const d=e.target.dataset;const p=P();if(!p)return;
  if(d.k){p.a[d.k]=e.target.value;save();if(d.k==='name')$('#who').textContent=p.a.name||'Новый человек';}
- else if(d.w){p.w[d.w]=+e.target.value;save();$('#v_'+d.w).textContent=e.target.value;$('#wheel').innerHTML=wheelSvg();}
  else if(d.c){p.c[d.c]=e.target.value;save();$('#calc').innerHTML=calcBlock(p);}
 });
 document.addEventListener('change',e=>{
