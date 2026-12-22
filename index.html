@@ -121,7 +121,7 @@ li{margin:3px 0}
 const ZV=[['Привилегированный покупатель','',0,0,''],['Консультант 3%','ОЛГ 100 Б',100,6000,'3'],['Старший консультант 6%','ОЛГ 200 Б',200,23000,'5'],['Лидер 9%','ОЛГ 600 Б',600,66000,'20'],
  ['Старший лидер 12%','ОЛГ 1 000 Б',1000,128000,'35'],['Вице-директор 15%','ОЛГ 1 500 Б',1500,205000,'60'],['Старший вице-директор 19%','ОЛГ 2 000 Б',2000,300000,'80'],['Директор 23%','ОЛГ 3 000 Б',3000,720000,'100'],
  ['Старший директор','ОЛГ 5 000 Б или 2 000 Б + 1 группа 23%',3000,1200000,''],['Серебряный директор','1 500 Б + 2 группы 23%',1500,1600000,''],['Золотой директор','1 000 Б + 3 группы 23%',1000,2200000,''],['Рубиновый директор','4 группы 23% в 1-й линии',1000,3300000,'']];
-const PERIODS=['28.12–17.01.2027','1-й период 2027','2-й период 2027','3-й период 2027','4-й период 2027','5-й период 2027','6-й период 2027','7-й период 2027','8-й период 2027','9-й период 2027','10-й период 2027','11-й период 2027','12-й период 2027','13-й период 2027','14-й период 2027','15-й период 2027','16-й период 2027','17-й период 2027'];
+const PERIODS=['Сейчас, до 27.12',...Array.from({length:17},(_,i)=>(i+1)+'-й период 2027'+(i?'':' (с 28.12)'))]; // номер в списке = номер периода
 const COMP=[
  {k:'prod',n:'Знание продукта',s:'Продукт',d:'Подбирает средства под запрос, пользуется лично и рассказывает',a:['Личный заказ из продуктов, которыми пользуетесь сами','Один продукт в неделю: попробовать и рассказать о нём трём людям','Платформа: «Продуктовая академия», вопросы по продукту — Мире']},
  {k:'sale',n:'Продажи и рекомендации',s:'Продажи',d:'Предлагает, оформляет и повторяет заказы',a:['Список покупателей и их заказов за три последних каталога','Личные предложения каждый день, напоминание о повторном заказе','Платформа: «Обучение», Школа консультанта']},
@@ -140,6 +140,8 @@ const CH={ // каналы поиска людей
  vk:{n:'ВКонтакте',g:'online',a:'ВКонтакте: два-три поста в неделю и ответы на все комментарии в тот же день'},
  max:{n:'MAX',g:'online',a:'MAX: клиентский чат, одно полезное действие в день'},
  tg:{n:'Telegram',g:'online',a:'Telegram: чат или канал для клиентов, два-три сообщения в неделю'},
+ ok:{n:'Одноклассники',g:'online',a:'Одноклассники: дублировать посты и возвращать общение со знакомыми'},
+ inst:{n:'Instagram',g:'online',a:'Instagram: короткие вертикальные ролики, два-три в неделю'},
  stories:{n:'Сторис и короткие видео',g:'online',a:'Сторис три раза в неделю: как пользуетесь продуктом'}
 };
 
@@ -155,7 +157,7 @@ const num=(v,d=0)=>{const n=parseFloat(String(v==null?'':v).replace(/\s/g,'').re
 const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const rub=n=>fmt(n)+' ₽';
 const newPerson=()=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:new Date().toLocaleDateString('sv'),a:{},w:{},c:{}});
-const DEF={ball:150,lo:100,pb:100,bb:20,act:30,start:0,term:3};
+const DEF={ball:150,lo:100,pb:100,bb:20,act:30,start:1,term:2};
 const calcVal=(p,k)=>num(p.c[k]===undefined||p.c[k]===''?DEF[k]:p.c[k],DEF[k]);
 
 /* ---------- поля ---------- */
@@ -252,7 +254,7 @@ function calc(p){
   const needP=Math.max(0,partners-num(a.nowPartners)),needB=Math.max(0,buyers-num(a.nowBuyers));
   rows.push({per:PERIODS[start+i-1]||'далее',olg:t,partners,buyers,people:1+partners+buyers,reg:Math.ceil((needP+needB)*100/act)});
  }
- const reach=start+n-1; // номер периода 2027, когда достигнута цель (0 — период с 28.12)
+ const reach=start+n-1; // номер периода 2027, когда достигнута цель (0 — период до 27.12)
  return {olg,rank,next,target,rows,reach,gi,income,done:rank>=7};
 }
 function nlText(p,c){
@@ -264,10 +266,10 @@ function nlText(p,c){
   L.push('Войти в программу можно с 9% (ОЛГ 600 Б).');
   L.push(c.reach+1>10?'⚠️ При таком сроке 9% наступает позже входа в программу: билет нужно успеть купить не позже 10-го периода 2027.':`Если 9% будет в срок «${PERIODS[c.reach]}», билет участника (99 ₽, раздел «Услуги») покупается в следующем периоде: ${PERIODS[Math.max(1,c.reach+1)]}.`);
  } else L.push('Звание подходит для входа: билет участника 99 ₽ в разделе «Услуги», не позже 10-го периода 2027.');
- if(a.exdir==='old')L.push('Если раньше было закреплённое звание Директор, условия другие: квалификационный бонус повторно не платится.');
+ if(a.exdir==='old')L.push('Раньше было закреплённое звание Директор: квалификационный бонус повторно не платится, за возвращение и закрепление — 80 000 ₽.');
  L.push('Каждый период: ЛО от 50 Б (из них не меньше 25 Б здоровья) и не больше 500 Б. Наша планка — 100 Б.');
  L.push('Объём любого партнёра первой линии — меньше 60% общего объёма группы.');
- L.push('Двойной бонус директора 160 000 ₽: Директор два периода подряд до 14-го периода 2027 (80 000 ₽) и закрепление звания (ещё 80 000 ₽). Нужны ОЛГ 3 000 Б, из них 1 000 Б здоровья без личных.');
+ if(a.exdir!=='old')L.push('Двойной бонус директора 160 000 ₽: Директор два периода подряд до 14-го периода 2027 (80 000 ₽) и закрепление звания (ещё 80 000 ₽). Нужны ОЛГ 3 000 Б, из них 1 000 Б здоровья без личных.');
  return L;
 }
 function calcBlock(p){
@@ -327,7 +329,8 @@ function sKarta(){
  const p=P(),a=p.a,c=calc(p),z=zones(p),r=regular(p),ch=actions(p);
  const hours={3:'2–3 часа',7:'5–7 часов',15:'10–15 часов',25:'20 часов и больше'}[a.hours]||'—';
  const zone=x=>`<div class="card"><h3>${x.n}${p.w[x.k]?` <span class="tag">${p.w[x.k]} из 10</span>`:''}</h3>${ul(x.a)}</div>`;
- return `<div class="row noprint" style="margin-bottom:14px"><button class="btn" id="print">PDF для человека</button><button class="btn ghost" id="copy">Скопировать текстом</button><span id="copied" class="tag" hidden>Скопировано</span></div>
+ return `<div class="row noprint" style="margin-bottom:14px"><button class="btn" id="print">Сохранить PDF</button><button class="btn ghost" id="copy">Скопировать текстом</button><span id="copied" class="tag" hidden>Скопировано</span></div>
+<p class="hint noprint">Сначала заполните поля под дорожной картой, потом нажмите «Сохранить PDF». Откроется окно печати, печатать ничего не нужно: в Chrome в строке «Принтер» выберите «Сохранить как PDF», в Safari — «PDF» внизу слева.</p>
 <div class="sheet" id="sheet">
 <h1>Дорожная карта${a.name?': '+esc(a.name):''}</h1>
 <p class="lead">FABERLIC · ${fdate(p.date)}${a.mentor?' · наставник '+esc(a.mentor):''}</p>
@@ -345,14 +348,18 @@ ${z.grow.length?`<h2>Что развиваем</h2><div class="grid">${z.grow.ma
 <div class="card"><h3>Каждую неделю</h3>${ul(r.week)}<h3 style="margin-top:14px">Каждый период</h3>${ul(r.per)}</div></div>
 <h2>New Level «Здоровье»</h2><div class="card">${ul(nlText(p,c))}<p class="hint" style="margin:8px 0 0">Условия на 18.11.2026. Если что-то расходится, верно то, что на сайте FABERLIC.</p></div>
 <h2>Платформа «Пространство роста»</h2><div class="card">${ul(['Зарегистрироваться: rost.aiustratova.ru','Отметить личный заказ: с 25 Б открывается «Мой план», со 100 Б — всё по званию, New Level и «Мой доход»','Заполнить «Мой план» → «Цель и план»'])}</div>
+${a.extra?`<h2>Что ещё обсудили</h2><div class="card">${ul(lines(a.extra))}</div>`:''}
 <h2>Договорились</h2><div class="card"><p><b>Первый шаг:</b> ${esc(a.firstStep)||'______________________'}${a.firstDate?' — до '+fdate(a.firstDate):''}</p><p><b>Следующая встреча:</b> ${fdate(a.nextDate)||'______________'}</p></div>
 </div>
 <div class="noprint"><h2>Заполните в конце встречи</h2>
 ${card(text('firstStep','Мой первый шаг','Одно действие своими словами'))}
 <div class="grid">${card(`<p class="q"><label for="f_firstDate">Сделать до</label></p><input type="date" id="f_firstDate" data-k="firstDate" data-re="1" value="${esc(a.firstDate)}">`)}
 ${card(`<p class="q"><label for="f_nextDate">Следующая встреча</label></p><input type="date" id="f_nextDate" data-k="nextDate" data-re="1" value="${esc(a.nextDate)}">`)}</div>
+${card(text('extra','Что ещё обсудили','Каждый пункт с новой строки. Попадёт в дорожную карту и PDF',true))}
 ${card(text('notes','Заметки наставника','Не печатаются и не копируются',true))}</div>`;
 }
+
+const lines=t=>String(t).split('\n').map(x=>x.trim()).filter(Boolean).map(esc);
 
 /* ---------- лист для человека (только печать и PDF) ---------- */
 function handout(p){
@@ -376,6 +383,7 @@ ${c.rows.map(x=>`<tr><td>${x.per}</td><td>${fmt(x.olg)} Б</td><td></td><td>${x.
 <div class="dev">${rated?`<div class="dw">${wheelSvg(p.w)}</div>`:''}<table class="t g"><tr><th>Что развиваю</th><th>Что делаю</th></tr>
 ${z.grow.length?z.grow.map(x=>`<tr><td><b>${x.n}</b>${p.w[x.k]?'<br>'+p.w[x.k]+' из 10':''}</td><td>${ul(x.a)}</td></tr>`).join(''):'<tr><td><span class="blank"></span></td><td><span class="blank"></span></td></tr>'}</table></div></div>
 <div class="keep"><h2>New Level «Здоровье»</h2><table class="t"><tr><td>${ul(nlText(p,c))}<div class="small">Условия на 18.11.2026. Если что-то расходится, верно то, что на сайте FABERLIC.</div></td></tr></table></div>
+${a.extra?`<h2>Что ещё обсудили</h2><table class="t"><tr><td>${ul(lines(a.extra))}</td></tr></table>`:''}
 <div class="keep"><h2>Договорились</h2><table class="t">${row('Мой первый шаг',line(a.firstStep))}${row('Сделать до',line(fdate(a.firstDate)))}${row('Следующая встреча',line(fdate(a.nextDate)))}${row('Платформа обучения','rost.aiustratova.ru')}</table></div>`;
 }
 function printCard(){const p=P();$('#handout').innerHTML=handout(p);const t=document.title;document.title='Дорожная карта'+(p.a.name?' — '+p.a.name:'');window.print();document.title=t;}
